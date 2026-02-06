@@ -1,31 +1,43 @@
-// selection_tabs.dart
 import 'package:flutter/material.dart';
 
 class SelectionTabs extends StatelessWidget {
-  const SelectionTabs({super.key});
+  const SelectionTabs({
+    super.key,
+    required this.tabs,
+    required this.onTabSelected,
+    required this.selectedIndex,
+  });
 
-  static const List<String> _tabs = [
-    'For you',
-    'Top charts',
-    'Kids',
-    'Categories',
-    "Editor's Choice",
-    'Premium',
-  ];
+  final List<String> tabs;
+  final ValueChanged<int> onTabSelected;
+  final int selectedIndex;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.black,
-      height: 48,
-      child: TabBar(
-        isScrollable: true,
-        labelColor: Colors.greenAccent[700],
-        unselectedLabelColor: Colors.white70,
-        indicatorColor: Colors.greenAccent[700],
-        indicatorWeight: 4,
-        labelStyle: const TextStyle(fontWeight: FontWeight.bold),
-        tabs: _tabs.map((text) => Tab(text: text)).toList(),
+    if (tabs.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return DefaultTabController(
+      initialIndex: selectedIndex.clamp(0, tabs.length - 1),
+      length: tabs.length,
+      child: Container(
+        color: Colors.black,
+        height: 48,
+        child: TabBar(
+          isScrollable: true,
+          labelColor: Colors.greenAccent[700],
+          unselectedLabelColor: Colors.white70,
+          indicatorColor: Colors.greenAccent[700],
+          indicatorWeight: 4,
+          labelStyle: const TextStyle(fontWeight: FontWeight.bold),
+          onTap: (index) {
+            if (index != selectedIndex) {
+              onTabSelected(index);
+            }
+          },
+          tabs: tabs.map((text) => Tab(text: text)).toList(),
+        ),
       ),
     );
   }
