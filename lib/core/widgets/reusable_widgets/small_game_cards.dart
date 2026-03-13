@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:play_store_ui/core/widgets/reusable_widgets/game_cards.dart';
 
 class SmallGameCards extends StatelessWidget{
-  SmallGameCards({super.key});
+  const SmallGameCards({super.key});
 
+  @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(right: 12),

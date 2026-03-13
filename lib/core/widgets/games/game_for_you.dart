@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:play_store_ui/core/widgets/reusable_widgets/game_cards.dart';
+import 'package:play_store_ui/core/widgets/reusable_widgets/medium_widgets.dart';
 import 'package:play_store_ui/core/widgets/reusable_widgets/most_large_games.dart';
 
 import '../reusable_widgets/small_game_cards.dart';
@@ -34,6 +35,115 @@ class GameForYou extends StatelessWidget {
     );
   }
 
+  Widget _buildSponsoredSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Header for sponsored section
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 3, 0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Sponsored',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+              ),
+              IconButton(
+                onPressed: () {
+                },
+                icon: const Icon(
+                  Icons.arrow_forward_rounded,
+                  color: Colors.grey,
+                ),
+              ),
+            ],
+          ),
+        ),
+        // Horizontal scrollable sponsored items
+        SizedBox(
+          height: 160,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            itemCount: 5,
+            itemBuilder: (context, index) {
+              return _buildSponsoredCard(index);
+            },
+          ),
+        ),
+        const SizedBox(height: 10),
+      ],
+    );
+  }
+
+  Widget _buildSponsoredCard(int index) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 12),
+      child: SizedBox(
+        width: 120,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: Container(
+                height: 100,
+                width: 100,
+                color: Colors.orange[300],
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    const Icon(
+                      Icons.games,
+                      size: 30,
+                      color: Colors.white,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        ("_getSponsoredTitle(index)"),
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        ("_ratingSponsored(index)"),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: Colors.black,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
   Widget _buildRecommendedSection(int index) {
     return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,133 +281,8 @@ class GameForYou extends StatelessWidget {
       ),
     );
   }
-  // Widget _smallGameCards() {
-  //   return SizedBox(
-  //     height: 100,
-  //     child: ListView.builder(
-  //       scrollDirection: Axis.horizontal,
-  //       itemCount: 3,
-  //       itemBuilder: (context, index) {
-  //         return SmallGameCard(
-  //           title: _getDummyTitle(index % 10),
-  //           subtitle: _getDummySubtitle(index % 10),
-  //           size: _getDummySize(index % 10),
-  //           width: 300,
-  //         );
-  //       },
-  //     ),
-  //   );
-  // }
-  Widget _buildSponsoredSection() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Header for sponsored section
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 3, 0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Sponsored',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-              IconButton(
-                onPressed: () {
-                  // → Navigate to sponsored section
-                },
-                icon: const Icon(
-                  Icons.arrow_forward_rounded,
-                  color: Colors.grey,
-                ),
-              ),
-            ],
-          ),
-        ),
-        // Horizontal scrollable sponsored items
-        SizedBox(
-          height: 160,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            itemCount: 5,
-            itemBuilder: (context, index) {
-              return _buildSponsoredCard(index);
-            },
-          ),
-        ),
-        const SizedBox(height: 10),
-      ],
-    );
-  }
 
-  Widget _buildSponsoredCard(int index) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 12),
-      child: SizedBox(
-        width: 120,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              child: Container(
-                height: 100,
-                width: 100,
-                color: Colors.orange[300],
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    const Icon(
-                      Icons.games,
-                      size: 30,
-                      color: Colors.white,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _getSponsoredTitle(index),
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        _ratingSponsored(index),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Colors.black,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+
 
   String _mainTitle(int index) {
     final titles = [

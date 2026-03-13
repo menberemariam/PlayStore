@@ -1,20 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:play_store_ui/core/widgets/reusable_widgets/medium_widgets.dart';
 
 class AppTopCharts extends StatelessWidget{
-  AppTopCharts({super.key});
+  const AppTopCharts({super.key});
+  @override
   Widget build(BuildContext context){
     return Scaffold(
-      body: Container(
-          child: Center(
-            child: Text("Top Chart",
-              style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold
-              ),),
-          )
-      ),
+      body: MediumWidgets()
     );
   }
 }

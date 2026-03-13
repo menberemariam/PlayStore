@@ -8,7 +8,7 @@ class SelectionTabs extends StatelessWidget {
     required this.selectedIndex,
   });
 
-  final List<String> tabs;
+  final List<String>  tabs;
   final ValueChanged<int> onTabSelected;
   final int selectedIndex;
 

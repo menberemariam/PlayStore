@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controller/home_controller.dart';
+import '../../core/widgets/Apps/app_categories.dart';
 import '../../core/widgets/Apps/app_for_you.dart';
+import '../../core/widgets/Apps/app_kids.dart';
+import '../../core/widgets/Apps/app_top_charts.dart';
 import '../../core/widgets/games/game_categories.dart';
 import '../../core/widgets/games/game_for_you.dart';
 import '../../core/widgets/constants_widgets/top_bar.dart';
@@ -147,11 +150,11 @@ class HomeScreen extends StatelessWidget {
       case 0:
         return AppForYou();
       case 1:
-        return GameTopCharts();
+        return AppTopCharts();
       case 2:
-        return GameKids();
+        return AppKids();
       case 3:
-        return GameCategories();
+        return AppCategories();
       default:
         return const Center(child: Text("Coming soon"));
     }

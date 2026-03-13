@@ -50,6 +50,7 @@ class HomeController extends GetxController {
       return;
     }
 
+    //when user switch the bottom index from one into another
     bottomIndex.value = index;
 
     // Reset to first sub-tab when switching between Games and Apps
